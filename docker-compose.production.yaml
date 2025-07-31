@@ -13,7 +13,7 @@ services:
       - postgres
       - redis
     ports:
-      - '127.0.0.1:3000:3000'
+      - '3000:3000'
     environment:
       - NODE_ENV=production
       - RAILS_ENV=production
@@ -21,6 +21,10 @@ services:
     entrypoint: docker/entrypoints/rails.sh
     command: ['bundle', 'exec', 'rails', 's', '-p', '3000', '-b', '0.0.0.0']
     restart: always
+    volumes:
+      - ./public/assets:/app/public/assets
+      - ./public/vite/assets:/app/public/vite/assets
+      - ./public/vite/manifest.json:/app/public/vite/manifest.json
 
   sidekiq:
     <<: *base
@@ -34,6 +38,14 @@ services:
     command: ['bundle', 'exec', 'sidekiq', '-C', 'config/sidekiq.yml']
     restart: always
 
+  node:
+    image: node:16
+    working_dir: /app
+    volumes:
+      - .:/app
+
+
+
   postgres:
     image: pgvector/pgvector:pg16
     restart: always
@@ -44,8 +56,8 @@ services:
     environment:
       - POSTGRES_DB=chatwoot
       - POSTGRES_USER=postgres
-      # Please provide your own password.
-      - POSTGRES_PASSWORD=
+      - POSTGRES_PASSWORD="Ale-141414"
+
 
   redis:
     image: redis:alpine
@@ -55,7 +67,7 @@ services:
     volumes:
       - redis_data:/data
     ports:
-      - '127.0.0.1:6379:6379'
+      - '6379:6379'
 
 volumes:
   storage_data:
