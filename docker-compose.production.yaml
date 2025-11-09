@@ -25,6 +25,8 @@ services:
       - ./public/assets:/app/public/assets
       - ./public/vite/assets:/app/public/vite/assets
       - ./public/vite/manifest.json:/app/public/vite/manifest.json
+      - ./storage:/app/storage
+      - ./public/static:/app/public/static 
 
   sidekiq:
     <<: *base
