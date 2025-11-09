@@ -94,3 +94,13 @@ yarn-debug.log*
 .vscode
 .claude/settings.local.json
 .cursor
+# Local backups (keep outside git)
+.env.backup*
+backup_chatwoot.sql
+chatwoot_backup_*.sql
+storage_backup/
+
+# Build artifacts / caches
+public/assets/
+public/static/
+.pnpm-store/
